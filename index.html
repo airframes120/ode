@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lean & Toned – 12-Week Hybrid Split</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg0:#05060a;
+      --bg1:#070912;
+      --card:#0b0f1a;
+      --card2:#0a0c14;
+
+      --text:#e9eefc;
+      --muted:#a6b0cf;
+
+      /* holographic accents */
+      --holoA:#7c4dff;
+      --holoB:#00e5ff;
+      --holoC:#ff4fd8;
+      --holoD:#7CFF6B;
+
+      --stroke: rgba(255,255,255,0.10);
+      --stroke2: rgba(255,255,255,0.18);
+      --shadow: 0 12px 35px rgba(0,0,0,0.55);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      padding: 1rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(124,77,255,0.18), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(0,229,255,0.14), transparent 55%),
+        radial-gradient(900px 520px at 70% 95%, rgba(255,79,216,0.10), transparent 55%),
+        radial-gradient(700px 420px at 15% 90%, rgba(124,255,107,0.08), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg0));
+      min-height: 100vh;
+    }
+
+    .app{
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header{
+      margin-bottom: 0.85rem;
+    }
+
+    h1{
+      margin: 0 0 0.35rem;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .subtitle{
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .holo-line{
+      height: 2px;
+      width: 100%;
+      border-radius: 99px;
+      margin-top: 0.75rem;
+      background: linear-gradient(90deg, var(--holoA), var(--holoB), var(--holoC), var(--holoD));
+      filter: drop-shadow(0 0 12px rgba(0,229,255,0.35));
+      opacity: 0.85;
+    }
+
+    /* Top controls */
+    .top-bar{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:0.6rem;
+      margin: 0.95rem 0 0.85rem;
+    }
+
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.6rem;
+    }
+
+    label{
+      display:flex;
+      align-items:center;
+      gap:0.35rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    select{
+      padding: 0.34rem 0.7rem;
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(10, 12, 20, 0.9);
+      border: 1px solid var(--stroke2);
+      outline: none;
+      appearance: none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+    select:focus{
+      border-color: rgba(0,229,255,0.55);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.06),
+        0 0 0 4px rgba(0,229,255,0.10);
+    }
+
+    .nav-buttons{
+      display:flex;
+      gap:0.45rem;
+      margin-left:auto;
+    }
+
+    .btn{
+      border-radius: 999px;
+      padding: 0.34rem 0.85rem;
+      font-size: 0.8rem;
+      cursor:pointer;
+      color: var(--text);
+      background: rgba(10, 12, 20, 0.9);
+      border: 1px solid var(--stroke2);
+      transition: transform 0.06s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover{
+      background: rgba(14, 18, 32, 0.95);
+      border-color: rgba(255,255,255,0.25);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+
+    .btn:active{
+      transform: translateY(1px);
+    }
+
+    .btn-ghost{
+      color: var(--muted);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .btn-save{
+      color: #071018;
+      font-weight: 800;
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(124,77,255,0.95), rgba(0,229,255,0.95), rgba(255,79,216,0.85));
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 0 18px rgba(0,229,255,0.25),
+        0 0 28px rgba(255,79,216,0.16);
+    }
+    .btn-save:hover{
+      filter: brightness(1.04);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.10),
+        0 0 22px rgba(0,229,255,0.33),
+        0 0 34px rgba(255,79,216,0.22);
+    }
+
+    /* Bookmark bar */
+    .bookmark-bar{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap: 0.55rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.9rem;
+      background: linear-gradient(180deg, rgba(11,15,26,0.92), rgba(10,12,20,0.92));
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: var(--shadow);
+      margin-bottom: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bookmark-bar::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: linear-gradient(90deg, rgba(124,77,255,0.22), rgba(0,229,255,0.14), rgba(255,79,216,0.16), rgba(124,255,107,0.12));
+      filter: blur(18px);
+      opacity: 0.65;
+      pointer-events:none;
+    }
+
+    .bookmark-left, .bookmark-buttons{
+      position: relative;
+      z-index: 1;
+    }
+
+    .bookmark-label{
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .bookmark-value{
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .bookmark-buttons{
+      display:flex;
+      gap:0.45rem;
+      margin-left:auto;
+    }
+
+    .badge{
+      display:inline-block;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.04);
+      margin-right: 0.25rem;
+    }
+
+    /* Card */
+    .card{
+      border-radius: 1.05rem;
+      background: linear-gradient(180deg, rgba(11,15,26,0.92), rgba(10,12,20,0.92));
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: var(--shadow);
+      padding: 1rem 1rem 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:-3px;
+      background:
+        radial-gradient(600px 260px at 10% 0%, rgba(0,229,255,0.10), transparent 55%),
+        radial-gradient(600px 280px at 90% 5%, rgba(255,79,216,0.10), transparent 55%),
+        radial-gradient(600px 260px at 70% 95%, rgba(124,77,255,0.10), transparent 55%);
+      opacity: 0.95;
+      pointer-events:none;
+    }
+
+    .card-inner{
+      position: relative;
+      z-index: 1;
+    }
+
+    .title{
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .meta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.4rem;
+      align-items:center;
+      margin-bottom: 0.75rem;
+    }
+
+    .focus{
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .week-tag{
+      margin-left:auto;
+      font-size: 0.74rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .block{
+      padding: 0.65rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .block:first-of-type{
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .block-name{
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.9);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      display:flex;
+      align-items:center;
+      gap: 0.45rem;
+    }
+
+    .dot{
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--holoA), var(--holoB), var(--holoC));
+      box-shadow: 0 0 12px rgba(0,229,255,0.22);
+      flex: 0 0 auto;
+    }
+
+    ul{
+      margin:0;
+      padding-left: 1.15rem;
+      color: var(--text);
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+    li{ margin-bottom: 0.22rem; }
+
+    .notes{
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .notes label{
+      display:block;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    textarea{
+      width:100%;
+      min-height: 84px;
+      border-radius: 0.85rem;
+      padding: 0.7rem 0.8rem;
+      resize: vertical;
+      color: var(--text);
+      background: rgba(7, 9, 18, 0.85);
+      border: 1px solid rgba(255,255,255,0.14);
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+    textarea:focus{
+      border-color: rgba(255,79,216,0.45);
+      box-shadow: 0 0 0 4px rgba(255,79,216,0.10);
+    }
+
+    .footer{
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 620px){
+      .nav-buttons{ margin-left: 0; }
+      .week-tag{ margin-left: 0; }
+      .bookmark-buttons{ margin-left: 0; }
+      .bookmark-bar{ flex-direction: column; align-items: flex-start; }
+      .top-bar{ flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Lean & Toned · 12-Week Hybrid Split</h1>
+      <div class="subtitle">
+        5-day week: Full Body Push (weekly FS/BSQ alternation) · Run · Full Body Pull · Run · Accessories/Core.
+        Built for a 5'7", 205 lb male cutting to ~188–195 lb while keeping strength + muscle.
+      </div>
+      <div class="holo-line"></div>
+    </header>
+
+    <div class="top-bar">
+      <div class="controls">
+        <label>
+          Week
+          <select id="weekSelect"></select>
+        </label>
+        <label>
+          Day
+          <select id="daySelect">
+            <option value="1">Day 1 · Full Body Push</option>
+            <option value="2">Day 2 · Run</option>
+            <option value="3">Day 3 · Full Body Pull</option>
+            <option value="4">Day 4 · Run</option>
+            <option value="5">Day 5 · Accessories/Core</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" id="prevBtn">‹ Prev</button>
+        <button class="btn" id="nextBtn">Next ›</button>
+      </div>
+    </div>
+
+    <div class="bookmark-bar">
+      <div class="bookmark-left">
+        <div class="bookmark-label">Last bookmarked workout:</div>
+        <div class="bookmark-value" id="bookmarkDisplay">None saved yet</div>
+      </div>
+      <div class="bookmark-buttons">
+        <button class="btn btn-save" id="saveBookmarkBtn">💾 Save current</button>
+        <button class="btn btn-ghost" id="gotoBookmarkBtn">Go to last</button>
+      </div>
+    </div>
+
+    <div class="card" id="workoutCard">
+      <div class="card-inner">Loading…</div>
+    </div>
+
+    <div class="footer">
+      Notes + bookmark are stored locally on this device (localStorage). Clearing browser data resets them.
+      <br/>Progression: Weeks 1–4 Base · 5–8 Build · 9–11 Intensify · 12 Deload/Test.
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // Helpers
+    // =========================
+    function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+
+    function phaseForWeek(week){
+      if (week <= 4) return { id: 1, name: "Base" };
+      if (week <= 8) return { id: 2, name: "Build" };
+      if (week <= 11) return { id: 3, name: "Intensify" };
+      return { id: 4, name: "Deload/Test" };
+    }
+
+    // Weekly squat alternation rule (Day 1 first lift):
+    // Odd weeks = Back Squat, Even weeks = Front Squat
+    function squatTypeForWeek(week){
+      return (week % 2 === 1) ? "Back Squat" : "Front Squat";
+    }
+
+    function runDay2ForWeek(week){
+      // Day 2 = Zone 2 progression with occasional cutback on deload weeks
+      if (week === 12) return "Zone 2 · 25–35 min easy (recovery)";
+      const minutes = clamp(30 + (week-1)*2, 30, 45); // 30 → 45
+      return `Zone 2 · ${minutes} min · conversational pace · HR ~60–70% max`;
+    }
+
+    function runDay4ForWeek(week){
+      // Day 4 = quality run progression (tempo/interval), deload in week 4, 8, 12
+      if (week === 4 || week === 8) return "Deload quality: 20–25 min easy + 4×20s relaxed strides";
+      if (week === 12) return "Test/feel: 10–15 min easy + optional 1 mi time trial (if joints feel great)";
+      // Progress intervals by block
+      if (week <= 2) return "Intervals: 6×1:00 hard / 1:30 easy (total ~20–25 min)";
+      if (week <= 4) return "Tempo: 3×5:00 steady-hard / 2:00 easy";
+      if (week <= 6) return "Intervals: 6×2:00 hard / 2:00 easy";
+      if (week <= 8) return "Tempo: 2×8:00 steady-hard / 3:00 easy";
+      if (week <= 10) return "Intervals: 5×3:00 hard / 2:00 easy";
+      return "Tempo: 12–18 min continuous at comfortably hard (no redlining)";
+    }
+
+    // =========================
+    // Program generator (12 weeks x 5 days)
+    // =========================
+    function day1Push(week){
+      const squat = squatTypeForWeek(week);
+      const ph = phaseForWeek(week);
+      // Primary progression
+      let squatSets = 4, squatReps = "5–7", squatRPE = "RPE 7–8";
+      let pressSets = 3, pressReps = "8–10";
+      let uniSets = 3, uniReps = "8–10/side";
+      let thrustSets = 3, thrustReps = "8–12";
+      let ohpSets = 3, ohpReps = "8–10";
+      let raiseSets = 3, raiseReps = "15–20";
+
+      if (ph.id === 1){
+        squatReps = "6–8"; squatRPE = "RPE 7";
+      } else if (ph.id === 2){
+        squatReps = "5–7"; squatRPE = "RPE 7.5–8";
+        thrustSets = 4; // slight volume increase
+      } else if (ph.id === 3){
+        squatReps = "4–6"; squatRPE = "RPE 8 (no grinders)";
+        pressSets = 4; // keep upper stimulus while cutting
+        ohpReps = "6–9";
+      } else {
+        // deload/test
+        squatSets = 3; squatReps = "5"; squatRPE = "RPE 6–7";
+        pressSets = 2; pressReps = "8";
+        uniSets = 2; uniReps = "8/side";
+        thrustSets = 2; thrustReps = "10";
+        ohpSets = 2; ohpReps = "8";
+        raiseSets = 2; raiseReps = "15";
+      }
+
+      return {
+        title: `Week ${week} Day 1 – Full Body Push (${squat} Lead)`,
+        focus: `${ph.name} · strength retention + glute/legs + upper push`,
+        blocks: [
+          {
+            name: "Warm-Up (6–8 min)",
+            items: [
+              "Easy bike/row 3–4 min",
+              "Hip flexor stretch 20–30s/side · ankle rocks 10/side",
+              "Primer: mini-band lateral walk 10/side + 10 air squats"
+            ]
+          },
+          {
+            name: "Main Lift",
+            items: [
+              `${squat} · ${squatSets}×${squatReps} · ${squatRPE} · add reps first, then +5 lb`
+            ]
+          },
+          {
+            name: "Lower + Push",
+            items: [
+              `DB Incline Press · ${pressSets}×${pressReps} · RPE 8`,
+              `Bulgarian Split Squat · ${uniSets}×${uniReps} · torso slight forward · RPE 8`,
+              `Hip Thrust · ${thrustSets}×${thrustReps} · 1–2s pause at top · RPE 8`
+            ]
+          },
+          {
+            name: "Upper Finish",
+            items: [
+              `Overhead Press (DB/BB) · ${ohpSets}×${ohpReps} · RPE 8`,
+              `Lateral Raise · ${raiseSets}×${raiseReps} · controlled`
+            ]
+          },
+          {
+            name: "Progression Rule",
+            items: [
+              "Keep 1–2 reps in reserve on most sets; last set can be 0–1 RIR on accessories.",
+              "If sleep/recovery is poor, keep squat at RPE ≤7 that day."
+            ]
+          }
+        ]
+      };
+    }
+
+    function day2Run(week){
+      const ph = phaseForWeek(week);
+      return {
+        title: `Week ${week} Day 2 – Run (Zone 2)`,
+        focus: `${ph.name} · aerobic base · fat loss support`,
+        blocks: [
+          { name: "Run", items: [ runDay2ForWeek(week) ] },
+          {
+            name: "Optional (5 min)",
+            items: [
+              "Post-run calf/hip mobility: couch stretch 30s/side + calf stretch 30s/side",
+              "Breathing: 2 min nasal, long exhales"
+            ]
+          }
+        ]
+      };
+    }
+
+    function day3Pull(week){
+      const ph = phaseForWeek(week);
+
+      let rdlSets = 4, rdlReps = "6–8", rdlRPE = "RPE 7–8";
+      let pullSets = 3, pullReps = "8–10";
+      let lungeSets = 3, lungeReps = "10/side";
+      let rowSets = 3, rowReps = "10–12";
+      let curlSets = 3, curlReps = "12–15";
+      let faceSets = 3, faceReps = "15–20";
+
+      if (ph.id === 1){
+        rdlReps = "7–9"; rdlRPE = "RPE 7";
+      } else if (ph.id === 2){
+        rdlReps = "6–8"; rdlRPE = "RPE 7.5–8";
+        curlSets = 4; // more hamstring volume
+      } else if (ph.id === 3){
+        rdlReps = "5–7"; rdlRPE = "RPE 8 (no grip fails)";
+        pullSets = 4; // keep back thickness
+      } else {
+        rdlSets = 3; rdlReps = "6"; rdlRPE = "RPE 6–7";
+        pullSets = 2; pullReps = "8";
+        lungeSets = 2; lungeReps = "8/side";
+        rowSets = 2; rowReps = "10";
+        curlSets = 2; curlReps = "12";
+        faceSets = 2; faceReps = "15";
+      }
+
+      return {
+        title: `Week ${week} Day 3 – Full Body Pull (Hinge Lead)`,
+        focus: `${ph.name} · posterior chain + back · muscle retention in a deficit`,
+        blocks: [
+          {
+            name: "Warm-Up (6–8 min)",
+            items: [
+              "Easy row 3 min",
+              "Hinge patterning: 10 banded good mornings + 10 glute bridges",
+              "2–3 warm-up sets for RDL"
+            ]
+          },
+          {
+            name: "Main Lift",
+            items: [
+              `RDL · ${rdlSets}×${rdlReps} · ${rdlRPE} · slow eccentric (2–3s)`
+            ]
+          },
+          {
+            name: "Pull + Legs",
+            items: [
+              `Pull-ups or Lat Pulldown · ${pullSets}×${pullReps} · RPE 8`,
+              `Walking Lunge (long stride) · ${lungeSets}×${lungeReps} · glute bias`,
+              `Seated Row · ${rowSets}×${rowReps} · strict`
+            ]
+          },
+          {
+            name: "Posterior + Shoulder Health",
+            items: [
+              `Hamstring Curl · ${curlSets}×${curlReps} · full ROM`,
+              `Face Pull · ${faceSets}×${faceReps}`
+            ]
+          },
+          {
+            name: "Progression Rule",
+            items: [
+              "Add 1 rep per set until top of range, then +5–10 lb next week.",
+              "If lower back is smoked from runs, swap RDL → machine ham curl + back extension that week."
+            ]
+          }
+        ]
+      };
+    }
+
+    function day4Run(week){
+      const ph = phaseForWeek(week);
+      return {
+        title: `Week ${week} Day 4 – Run (Quality)`,
+        focus: `${ph.name} · intervals/tempo · conditioning + caloric output`,
+        blocks: [
+          {
+            name: "Warm-Up",
+            items: [
+              "10 min easy jog + 3×20s strides (walk back)",
+              "Ankles/hips: 10 lunges/side + 10 calf raises"
+            ]
+          },
+          { name: "Main Set", items: [ runDay4ForWeek(week) ] },
+          {
+            name: "Cool Down",
+            items: [
+              "5–10 min easy jog/walk",
+              "Optional: 3 min nasal breathing to downshift"
+            ]
+          }
+        ]
+      };
+    }
+
+    function day5AccessoriesCore(week){
+      const ph = phaseForWeek(week);
+      // Density & hypertrophy—keep it joint-friendly on a cut
+      let hackSets = 3, hackReps = "12–15";
+      let rdlSets = 3, rdlReps = "12";
+      let chestSets = 3, chestReps = "12–15";
+      let rowSets = 3, rowReps = "12–15";
+      let deltsSets = 3, deltsReps = "15–20";
+      let coreA = "Hanging Leg Raise · 3×10–15";
+      let coreB = "Pallof Press · 3×12/side";
+      let finisher = "Conditioning finisher: 10–12 min sled / rower / bike (hard 30s, easy 60s)";
+
+      if (ph.id === 2){
+        hackSets = 4; // slight bump
+        finisher = "Conditioning finisher: 12–15 min (hard 30s, easy 60s)";
+      } else if (ph.id === 3){
+        hackSets = 4;
+        coreA = "Hanging Leg Raise · 4×10–15";
+        finisher = "Conditioning finisher: 10–15 min steady (Zone 2) OR 8×:30 hard/:60 easy";
+      } else if (ph.id === 4){
+        hackSets = 2; rdlSets = 2; chestSets = 2; rowSets = 2; deltsSets = 2;
+        coreA = "Dead Bug · 2×10/side";
+        coreB = "Side Plank · 2×30–45s/side";
+        finisher = "Optional: 8–10 min easy incline walk (recovery)";
+      }
+
+      return {
+        title: `Week ${week} Day 5 – Accessories + Core (+ Optional Conditioning)`,
+        focus: `${ph.name} · density + aesthetics · minimal CNS cost`,
+        blocks: [
+          {
+            name: "Warm-Up (5 min)",
+            items: [
+              "Bike 3 min + band pull-aparts 20 reps",
+              "1 warm-up set each for first two movements"
+            ]
+          },
+          {
+            name: "Accessory Strength (Superset-friendly)",
+            items: [
+              `Hack Squat · ${hackSets}×${hackReps} · RPE 8`,
+              `DB RDL · ${rdlSets}×${rdlReps} · slow stretch`,
+              `DB Chest Press or Cable Press · ${chestSets}×${chestReps}`,
+              `Cable/Chest-Supported Row · ${rowSets}×${rowReps}`,
+              `Cable Lateral Raise · ${deltsSets}×${deltsReps}`
+            ]
+          },
+          {
+            name: "Core",
+            items: [
+              coreA,
+              coreB
+            ]
+          },
+          {
+            name: "Finish",
+            items: [
+              finisher
+            ]
+          },
+          {
+            name: "Progression Rule",
+            items: [
+              "Keep rest short (45–75s) on accessories to drive density.",
+              "Stop 1 rep shy of failure on most sets; last set can be to near-failure."
+            ]
+          }
+        ]
+      };
+    }
+
+    // Build full 12-week object
+    const program = {};
+    for (let w = 1; w <= 12; w++){
+      program[w] = {
+        1: day1Push(w),
+        2: day2Run(w),
+        3: day3Pull(w),
+        4: day4Run(w),
+        5: day5AccessoriesCore(w)
+      };
+    }
+
+    // =========================
+    // Bookmark + Notes Storage
+    // =========================
+    const BOOKMARK_KEY = "leanTone_lastWorkout";
+    const NOTES_PREFIX = "leanTone_notes_"; // notes_week_day
+
+    function saveBookmark(){
+      const week = parseInt(weekSelect.value, 10);
+      const day = parseInt(daySelect.value, 10);
+      localStorage.setItem(BOOKMARK_KEY, JSON.stringify({week, day}));
+      updateBookmarkDisplay();
+    }
+
+    function getBookmark(){
+      try{
+        const raw = localStorage.getItem(BOOKMARK_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch(e){
+        return null;
+      }
+    }
+
+    function updateBookmarkDisplay(){
+      const bm = getBookmark();
+      if (!bm){
+        bookmarkDisplay.textContent = "None saved yet";
+      } else {
+        bookmarkDisplay.innerHTML = `
+          <span class="badge">Week ${bm.week}</span>
+          <span class="badge">Day ${bm.day}</span>
+        `;
+      }
+    }
+
+    function gotoBookmark(){
+      const bm = getBookmark();
+      if (!bm) return;
+      if (!program[bm.week] || !program[bm.week][bm.day]) return;
+      weekSelect.value = String(bm.week);
+      daySelect.value = String(bm.day);
+      renderWorkout();
+    }
+
+    function notesKey(week, day){
+      return `${NOTES_PREFIX}${week}_${day}`;
+    }
+
+    function loadNotes(week, day){
+      return localStorage.getItem(notesKey(week, day)) || "";
+    }
+
+    function saveNotes(week, day, text){
+      localStorage.setItem(notesKey(week, day), text || "");
+    }
+
+    // =========================
+    // Render
+    // =========================
+    const weekSelect = document.getElementById("weekSelect");
+    const daySelect = document.getElementById("daySelect");
+    const workoutCard = document.getElementById("workoutCard");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const saveBookmarkBtn = document.getElementById("saveBookmarkBtn");
+    const gotoBookmarkBtn = document.getElementById("gotoBookmarkBtn");
+    const bookmarkDisplay = document.getElementById("bookmarkDisplay");
+
+    // populate week dropdown
+    for (let w = 1; w <= 12; w++){
+      const ph = phaseForWeek(w);
+      const opt = document.createElement("option");
+      opt.value = String(w);
+      opt.textContent = `${w} (${ph.name})`;
+      weekSelect.appendChild(opt);
+    }
+
+    function renderWorkout(){
+      const week = parseInt(weekSelect.value, 10);
+      const day = parseInt(daySelect.value, 10);
+      const data = program?.[week]?.[day];
+
+      if (!data){
+        workoutCard.innerHTML = `<div class="card-inner">Workout not defined.</div>`;
+        return;
+      }
+
+      const ph = phaseForWeek(week);
+
+      let html = `<div class="card-inner">`;
+      html += `<div class="title">${data.title}</div>`;
+      html += `<div class="meta-row">`;
+      html += `<div class="focus">${data.focus}</div>`;
+      html += `<div class="week-tag">Week ${week} · Day ${day} · ${ph.name}</div>`;
+      html += `</div>`;
+
+      data.blocks.forEach(b => {
+        html += `<div class="block">`;
+        html += `<div class="block-name"><span class="dot"></span>${b.name}</div>`;
+        html += `<ul>`;
+        b.items.forEach(item => {
+          html += `<li>${item}</li>`;
+        });
+        html += `</ul>`;
+        html += `</div>`;
+      });
+
+      const existingNotes = loadNotes(week, day).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      html += `<div class="notes">`;
+      html += `<label for="notesBox">Notes (loads, RPE, splits, sleep):</label>`;
+      html += `<textarea id="notesBox" placeholder="Example: Squat 225×6×4 @RPE7.5 · Felt good · 7h sleep">${existingNotes}</textarea>`;
+      html += `</div>`;
+
+      html += `</div>`;
+      workoutCard.innerHTML = html;
+
+      const notesBox = document.getElementById("notesBox");
+      if (notesBox){
+        notesBox.addEventListener("input", () => saveNotes(week, day, notesBox.value));
+      }
+    }
+
+    function change(delta){
+      let week = parseInt(weekSelect.value, 10);
+      let day = parseInt(daySelect.value, 10);
+
+      day += delta;
+
+      if (day < 1){
+        if (week > 1){
+          week -= 1;
+          day = 5;
+        } else {
+          day = 1;
+        }
+      } else if (day > 5){
+        if (week < 12){
+          week += 1;
+          day = 1;
+        } else {
+          day = 5;
+        }
+      }
+
+      weekSelect.value = String(week);
+      daySelect.value = String(day);
+      renderWorkout();
+    }
+
+    // Listeners
+    weekSelect.addEventListener("change", renderWorkout);
+    daySelect.addEventListener("change", renderWorkout);
+    prevBtn.addEventListener("click", () => change(-1));
+    nextBtn.addEventListener("click", () => change(1));
+
+    saveBookmarkBtn.addEventListener("click", saveBookmark);
+    gotoBookmarkBtn.addEventListener("click", gotoBookmark);
+
+    // Init
+    weekSelect.value = "1";
+    daySelect.value = "1";
+    updateBookmarkDisplay();
+    renderWorkout();
+  </script>
+</body>
+</html>
